@@ -24,7 +24,7 @@ Es gibt keine Tests. Prüfen heißt: `swift build` ohne Fehler, dann die App bau
 ```
 Package.swift
 Sources/Spozfont/
-  App/          Einstieg (SpozfontApp.swift), Menüs
+  App/          Einstieg (EntryPoint.swift: Kommandozeile oder App), SpozfontApp.swift, Menüs
   Core/         FontModels (Datenmodell, @ViewState), FontScanner (Einlesen, Index),
                 LibraryStore (Bibliothek, Sets, Speichern), FontActivation (Ein/Aus über CoreText)
   UI/           Hauptfenster, Seitenleiste, Schriftliste (FontOutlineView)
@@ -37,6 +37,7 @@ Sources/Spozfont/
     Update/     Nach Updates suchen, selbst austauschen (wie Spozfinder)
     Tools/      Dubletten, Prüfung, Cache leeren, Musterblätter, intelligente Sets
     Import/     FontExplorer-X-Import (nur lesen). Den Namen nur für diese Funktion nennen, nie als Werbung wie „Ersatz für …“ (Markenrecht)
+    CLI/        Kommandozeile `--fonts` für Agenten (nur lesen; Aktivieren mit Bestätigung)
     Help/       Hilfe-Fenster, Über-Fenster
 Resources/      AppIcon, convert_type1.py, typeclasses.json (werden ins App-Bundle kopiert)
 scripts/        build_app.sh, bundle_fontforge.py, setup_signing.sh, make_icon.swift
@@ -66,7 +67,9 @@ icon/           Vorlage für das Icon
 | Einstellungen | `UserDefaults` der Bundle-ID `local.spozfont.app` |
 | Aktivierte Schriften | bei macOS registriert (CoreText, Bereich `.user`), unabhängig von der App |
 
-**Keine Steuer-Schnittstelle:** Spozfont hat keine Kommandozeile, kein URL-Schema und kein AppleScript. Agenten bedienen es nicht von außen. `library.json` nie direkt bearbeiten, solange Spozfont läuft – die App überschreibt die Datei beim nächsten Speichern.
+**Kommandozeile für Agenten (`Features/CLI/FontCLI.swift`):** `Spozfont --fonts list|info|sets|doc|activate|deactivate` (Hilfe: `--fonts help`). `App/EntryPoint.swift` fängt `--fonts` ab, bevor `SpozfontApp` und `LibraryStore` starten – so schreibt ein Aufruf nie `library.json`. Die Kommandozeile liest Index und Bibliothek nur. Aktivieren/Deaktivieren nur nach Bestätigung in einem `NSAlert` (Exit-Code 2 = abgelehnt); diese Rückfrage nie entfernen oder per Schalter umgehbar machen. Die laufende App übernimmt Änderungen selbst über `kCTFontManagerRegisteredFontsChangedNotification` → `checkActiveStates()`. Der passende Skill liegt in Bertfinity (`resources/bertfinity-plugin/skills/spozfont`); Änderungen an Befehlen dort mitziehen. Es gibt kein URL-Schema und kein AppleScript.
+
+`library.json` nie direkt bearbeiten, solange Spozfont läuft – die App überschreibt die Datei beim nächsten Speichern.
 
 ## Testhilfen (Umgebungsvariablen)
 

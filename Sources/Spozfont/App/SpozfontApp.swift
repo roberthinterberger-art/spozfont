@@ -1,6 +1,5 @@
 import SwiftUI
 
-@main
 struct SpozfontApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @ViewState private var store = LibraryStore()

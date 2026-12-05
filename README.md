@@ -43,7 +43,23 @@ Es werden nur die Command Line Tools gebraucht, kein Xcode.
 | Umwandeln | Type 1 (Mac-Koffer, PFB/PFA) in OpenType-CFF, mit Kerning |
 | Aufräumen | Dubletten, Schrift-Prüfung, Schriftcaches leeren, Musterblätter erzeugen |
 | Import | Sets und aktive Schriften aus FontExplorer X übernehmen (liest nur, ändert nichts) |
+| KI-Assistenten | Kommandozeile `Spozfont --fonts` für Claude und andere Agenten: Schriften suchen, Status und Dokumentschriften abfragen; aktivieren nur nach Bestätigung im Fenster (siehe unten) |
 | Hilfe | ⌘? öffnet die eingebaute Hilfe |
+
+## Für KI-Assistenten
+
+Agenten wie Claude Code können Spozfont über die Kommandozeile nutzen. Abfragen laufen ohne Rückfrage, Aktivieren und Deaktivieren nur, wenn du im Fenster bestätigst. Spozfont verschiebt dabei nie Dateien und schreibt nicht in die Bibliothek.
+
+```bash
+S=/Applications/Spozfont.app/Contents/MacOS/Spozfont
+$S --fonts list garamond                  # Familien suchen
+$S --fonts list --aktiv --bibliothek      # aktive eigene Schriften
+$S --fonts info "Adobe Garamond"          # Schnitte, Status, Dateien
+$S --fonts doc Plakat.indd                # welche Schriften ein Dokument braucht
+$S --fonts activate --doc Plakat.indd     # diese aktivieren (mit Bestätigung)
+```
+
+`$S --fonts help` zeigt alle Befehle. In Bertfinity gibt es dazu den Skill „spozfont“.
 
 ## Daten
 

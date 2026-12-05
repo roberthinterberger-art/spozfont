@@ -27,6 +27,8 @@ enum DocumentFontStatus: Int, Comparable {
 struct DocumentFontLookup {
     private var byPS: [String: [FontFace]] = [:]
     private var byName: [String: [FontFace]] = [:]
+    /// Variable Schriften nach Familie: benannte Schnitte („Black“, „Medium Italic“) stecken in einer Datei.
+    private var variableByFamily: [String: [FontFace]] = [:]
     private let isActive: (FontFace) -> Bool
 
     init(faces: [FontFace], isActive: @escaping (FontFace) -> Bool) {
@@ -35,6 +37,7 @@ struct DocumentFontLookup {
             byPS[f.postScriptName.lowercased(), default: []].append(f)
             byName[Self.norm(f.family + " " + f.style), default: []].append(f)
             byName[Self.norm(f.fullName), default: []].append(f)
+            if f.isVariable { variableByFamily[Self.norm(f.family), default: []].append(f) }
         }
     }
 
@@ -56,9 +59,18 @@ struct DocumentFontLookup {
         candidates.append(font.postScriptName)   // INDD liefert teils den vollen Namen
         let hit = byPS[font.postScriptName.lowercased()]
             ?? candidates.lazy.compactMap { byName[Self.norm($0)] }.first
+            ?? variableInstance(font)
         guard let hit, !hit.isEmpty else { return nil }
         // bei Doppelten: aktive bevorzugen, dann Bibliothek vor System
         return hit.first { isActive($0) && $0.location == .library } ?? hit.first { isActive($0) } ?? hit[0]
+    }
+
+    /// Benannter Schnitt einer variablen Schrift → die variable Datei der Familie (kursiv passend, wenn vorhanden).
+    private func variableInstance(_ font: UsedFont) -> [FontFace]? {
+        guard let fam = font.family, let list = variableByFamily[Self.norm(fam)], !list.isEmpty else { return nil }
+        let italic = (font.style ?? "").localizedCaseInsensitiveContains("italic") || (font.style ?? "").localizedCaseInsensitiveContains("kursiv")
+        let same = list.filter { $0.italic == italic }
+        return same.isEmpty ? list : same
     }
 }
 

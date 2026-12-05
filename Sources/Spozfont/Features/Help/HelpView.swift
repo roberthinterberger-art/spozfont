@@ -405,6 +405,8 @@ enum FontHelpContent {
                 "**Sammeln …** – alle Schriftdateien in einen Ordner kopieren (wie „Verpacken“ in InDesign).",
             ]),
             .tip("In PDFs eingebettete Schriften reichen zum Drucken, aber nicht zum Bearbeiten. Adobe-Programme erkennen neu aktivierte Schriften manchmal erst nach einem Neustart."),
+            .heading("Mit Claude"),
+            .text("KI-Assistenten wie Claude (zum Beispiel in Bertfinity) können Spozfont fragen, welche Schriften du hast, welche aktiv sind und welche ein Dokument braucht. Möchte Claude Schriften aktivieren oder deaktivieren, erscheint ein Fenster – erst wenn du dort bestätigst, passiert etwas. Claude verschiebt oder löscht dabei nie Schriftdateien."),
         ]),
 
         // MARK: FontExplorer
