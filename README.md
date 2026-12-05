@@ -4,17 +4,29 @@ Schriftverwaltung für macOS. Native SwiftUI/AppKit-App, macOS 14+.
 
 Spozfont zeigt alle Schriften auf einen Blick, schaltet sie mit einem Klick ein und aus, ordnet sie in Sets und hält die Sammlung sauber. Die Schriftdateien bleiben, wo sie sind: Spozfont kopiert und verschiebt nichts.
 
+## Installieren
+
+Die fertige App gibt es unter [Releases](https://github.com/roberthinterberger-art/spozfont/releases): `Spozfont.zip` laden, entpacken, `Spozfont.app` in den Ordner „Programme“ ziehen.
+
+Spozfont ist nicht bei Apple beglaubigt. Beim ersten Start blockiert macOS deshalb die App. Dann: *Systemeinstellungen › Datenschutz & Sicherheit* › ganz unten **Dennoch öffnen**. Das ist nur einmal nötig. Lade die App nur von der Releases-Seite dieses Repos.
+
+Voraussetzung: macOS 14 (Sonoma) oder neuer, Mac mit Apple-Chip oder Intel-Prozessor.
+
+**Updates:** Spozfont sieht einmal am Tag auf GitHub nach einer neuen Version und tauscht sich auf Wunsch selbst aus, aber nur, wenn die neue Version mit demselben Zertifikat signiert ist. Abschaltbar in den Einstellungen.
+
+**Alte Type-1-Schriften umwandeln:** Dafür braucht Spozfont das kostenlose Programm [FontForge](https://fontforge.org). Es ist in der fertigen App nicht enthalten (Lizenzgründe). Wer die Funktion nutzt, bekommt in Spozfont eine Schritt-für-Schritt-Anleitung: [Homebrew](https://brew.sh/de/) installieren, dann im Terminal `brew install fontforge`. Alle anderen Funktionen brauchen FontForge nicht.
+
 ## Bauen und starten
 
 ```bash
-./scripts/build_app.sh        # erzeugt build/Spozfont.app
+./scripts/build_app.sh        # erzeugt build/Spozfont.app (Apple-Chip + Intel)
 open build/Spozfont.app       # oder nach /Programme ziehen
 ```
 
 Es werden nur die Command Line Tools gebraucht, kein Xcode.
 
 **Freiwillig, aber empfohlen:**
-- `brew install fontforge`: wird beim Bauen in die App gepackt und für „In OpenType umwandeln“ (Type 1 → OTF) gebraucht. Ohne FontForge baut die App trotzdem, nur das Umwandeln fehlt.
+- `brew install fontforge`: wird für „In OpenType umwandeln“ (Type 1 → OTF) gebraucht und beim Bauen in die App gepackt (nur für den eigenen Gebrauch; nicht so weitergeben, siehe „Lizenz und Haftung“). Ohne FontForge baut die App trotzdem, nur das Umwandeln fehlt.
 - `./scripts/setup_signing.sh` einmalig ausführen. Es legt das Zertifikat „Spozfinder Signatur“ im Schlüsselbund an (dasselbe wie bei Spozfinder). Damit bleiben macOS-Erlaubnisse auch nach neuem Bauen gültig.
 
 ## Funktionen

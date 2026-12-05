@@ -343,6 +343,13 @@ enum FontHelpContent {
         FontHelpTopic(id: "convert", title: "In OpenType umwandeln", icon: "clock.badge.exclamationmark", blocks: [
             .heading("Warum umwandeln?"),
             .text("Adobe-Programme (InDesign, Illustrator, Photoshop …) unterstützen alte **PostScript-Type-1-Schriften seit 2023 nicht mehr**. Sie tauchen dort nicht mehr auf, und alte Dokumente zeigen fehlende Schriften. Die Lösung: die Schriften in das moderne **OpenType**-Format (.otf) umwandeln."),
+            .heading("Einmalig: FontForge installieren"),
+            .text("Das Umwandeln übernimmt das kostenlose Programm **FontForge**. Es gehört nicht zu Spozfont und muss einmal installiert werden. Fehlt es, erklärt das Fenster *In OpenType umwandeln* Schritt für Schritt, was zu tun ist – mit Knöpfen zum Kopieren der Befehle."),
+            .steps([
+                "Falls noch nicht vorhanden: **Homebrew** installieren (Anleitung auf brew.sh). Homebrew ist ein Werkzeug, das Programme wie FontForge installiert.",
+                "Im Programm **Terminal** eingeben: `brew install fontforge` und Return drücken.",
+                "Im Umwandeln-Fenster **Nochmal prüfen** klicken.",
+            ]),
             .heading("So geht's"),
             .steps([
                 "In der Seitenleiste unter *Prüfen* **Veraltete Formate (Type 1)** wählen.",
@@ -460,6 +467,8 @@ enum FontHelpContent {
 
         // MARK: FAQ
         FontHelpTopic(id: "faq", title: "Häufige Fragen", icon: "questionmark.bubble", blocks: [
+            .heading("Wie bekomme ich neue Versionen?"),
+            .text("Spozfont sieht einmal am Tag auf GitHub nach, ob es eine neue Version gibt, und fragt dich dann. Mit **Jetzt aktualisieren** lädt es die neue Version, prüft die Signatur, legt die alte App in den Papierkorb und startet neu. Von Hand: Menü *Spozfont → Nach Updates suchen …*. Abschalten in den *Einstellungen* (⌘,)."),
             .heading("Ich habe eine Schrift aktiviert, aber InDesign zeigt sie nicht."),
             .text("Viele Programme – besonders Adobe – lesen die Schriftliste nur beim Start. **Programm beenden und neu öffnen**, dann ist sie da. Hilft das nicht: Ist es eine alte Type-1-Schrift? Dann zuerst in OpenType umwandeln. Notfalls die Schrift-Caches bereinigen."),
             .heading("Warum kann ich manche Schriften nicht löschen oder deaktivieren?"),

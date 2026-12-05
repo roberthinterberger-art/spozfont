@@ -56,7 +56,7 @@ enum FontConverter {
     /// und FontForge mit den restlichen Aufträgen neu gestartet – ein Absturz reißt nicht mehr alles mit.
     static func run(_ jobs: [Job], progress: @escaping @Sendable (Int) -> Void) async throws -> [Result] {
         guard let ff = fontForgeURL, let script = scriptURL else {
-            throw FontExplorerImport.ImportError.message("FontForge wurde nicht gefunden. Installieren mit: brew install fontforge")
+            throw FontExplorerImport.ImportError.message("FontForge wurde nicht gefunden. Im Fenster „In OpenType umwandeln“ steht, wie du es installierst.")
         }
         return try await Task.detached(priority: .userInitiated) {
             var results = [Result?](repeating: nil, count: jobs.count)

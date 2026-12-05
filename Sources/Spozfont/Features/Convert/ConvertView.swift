@@ -73,8 +73,7 @@ struct ConvertView: View {
             Text("Nur wenn alle Schnitte einer Datei erfolgreich umgewandelt wurden. Aus dem Papierkorb lassen sie sich zurückholen.")
                 .font(.caption).foregroundStyle(.secondary)
             if !FontConverter.isAvailable {
-                Label("FontForge fehlt. Im Terminal installieren: brew install fontforge", systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(.orange)
+                FontForgeMissingView()
             }
             Spacer()
             Text("Hinweis: Manche Schriftlizenzen verbieten das Umwandeln – bei gekauften Schriften im Zweifel die Lizenz prüfen.")
@@ -157,5 +156,67 @@ struct ConvertView: View {
             running = false
             store.statusMessage = "\(result.converted) Schnitte in OpenType umgewandelt."
         }
+    }
+}
+
+/// Hinweis, wenn FontForge fehlt: erklärt Schritt für Schritt, wie man es bekommt.
+/// Die Release-Version von Spozfont enthält FontForge nicht (Lizenz, siehe README), darum sieht das jeder Nutzer,
+/// der die Umwandlung zum ersten Mal braucht.
+struct FontForgeMissingView: View {
+    @Environment(\.openURL) private var openURL
+    @ViewState private var recheck = 0
+    @ViewState private var copied = ""
+
+    static let brewCommand = "brew install fontforge"
+    static let homebrewCommand = #"/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)""#
+    static var hasHomebrew: Bool {
+        ["/opt/homebrew/bin/brew", "/usr/local/bin/brew"].contains { FileManager.default.isExecutableFile(atPath: $0) }
+    }
+
+    var body: some View {
+        let _ = recheck   // „Nochmal prüfen“ zeichnet neu und sucht FontForge erneut
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Zum Umwandeln braucht Spozfont das kostenlose Programm FontForge. Es ist noch nicht installiert.",
+                  systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+            if Self.hasHomebrew {
+                Text("So geht’s: Programm **Terminal** öffnen, diesen Befehl einfügen und Return drücken. Danach hier **Nochmal prüfen** klicken.")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+                commandRow(Self.brewCommand)
+            } else {
+                Text("So geht’s, einmalig:").font(.callout)
+                Text("1. Programm **Terminal** öffnen und zuerst Homebrew installieren (den Befehl einfügen, Return drücken, dem Text im Terminal folgen):")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+                commandRow(Self.homebrewCommand)
+                Text("2. Danach FontForge installieren:").font(.callout)
+                commandRow(Self.brewCommand)
+                Text("3. Hier **Nochmal prüfen** klicken.").font(.callout)
+            }
+            HStack {
+                Button("Nochmal prüfen") { recheck += 1 }
+                if !Self.hasHomebrew {
+                    Button("Homebrew-Webseite öffnen") { openURL(URL(string: "https://brew.sh/de/")!) }
+                }
+            }
+            .controlSize(.small)
+        }
+        .padding(10)
+        .background(.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    private func commandRow(_ cmd: String) -> some View {
+        HStack(alignment: .top) {
+            Text(cmd).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+                .lineLimit(3).frame(maxWidth: .infinity, alignment: .leading)
+            Button(copied == cmd ? "Kopiert" : "Kopieren") {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(cmd, forType: .string)
+                copied = cmd
+            }
+            .controlSize(.small)
+        }
+        .padding(6)
+        .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 6))
     }
 }

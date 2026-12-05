@@ -74,7 +74,9 @@ struct FontAboutView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 credit("Umwandeln alter Schriften",
-                       "Für „In OpenType umwandeln“ ist **FontForge** enthalten (GPLv3 oder neuer, [fontforge.org](https://fontforge.org)). Der Lizenztext liegt in der App.")
+                       Self.fontForgeLicenseURL != nil
+                       ? "Für „In OpenType umwandeln“ ist **FontForge** enthalten (GPLv3 oder neuer, [fontforge.org](https://fontforge.org)). Der Lizenztext liegt in der App."
+                       : "„In OpenType umwandeln“ nutzt das freie Programm **FontForge** ([fontforge.org](https://fontforge.org)), wenn es installiert ist. Es ist nicht Teil von Spozfont.")
                 credit("Daten für die Klassifikation",
                        "Wikipedia „List of typefaces“ und Unterseiten sowie die Metadaten von Google Fonts.")
             }
@@ -86,16 +88,12 @@ struct FontAboutView: View {
                 Button("Hilfe öffnen") { openWindow(id: "help") }
                 if let url = Self.fontForgeLicenseURL {
                     Button("FontForge-Lizenz anzeigen") { NSWorkspace.shared.open(url) }
-                } else {
-                    Button("FontForge-Lizenz anzeigen") {}
-                        .disabled(true)
-                        .help("Lizenztext nicht gefunden")
                 }
             }
             .controlSize(.small)
             .padding(.top, 16)
 
-            Text("© \(Self.year) \(Self.author). Alle Rechte vorbehalten.")
+            Text("© \(Self.year) \(Self.author). Freie Software unter der MIT-Lizenz.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.top, 12)

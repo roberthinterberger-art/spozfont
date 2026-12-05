@@ -27,6 +27,8 @@ struct MainWindow: View {
                 .navigationSplitViewColumnWidth(min: 320, ideal: 460)
         }
         .searchable(text: $store.searchText, placement: .toolbar, prompt: "Familie, Hersteller, PostScript …")
+        // Einmal am Tag bei GitHub nach einer neuen Version fragen (abschaltbar, siehe Updater)
+        .task { await store.checkForUpdatesIfDue() }
         .onAppear {
             let open = openWindow
             AppDelegate.reopenMainWindow = { open(id: "main") }
@@ -43,6 +45,7 @@ struct MainWindow: View {
             case .fontExplorerSets: FontExplorerSetsView()
             case .convert(let faces): ConvertView(faces: faces)
             case .similar(let face): SimilarFontsView(startFace: face)
+            case .update: UpdateSheet()
             }
         }
         .alert("Hinweis", isPresented: Binding(get: { store.alertMessage != nil }, set: { if !$0 { store.alertMessage = nil } })) {

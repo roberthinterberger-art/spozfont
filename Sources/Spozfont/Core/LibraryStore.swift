@@ -24,6 +24,7 @@ enum ActiveSheet: Identifiable, Equatable {
     case fontExplorerSets
     case convert([FontFace])
     case similar(FontFace?)
+    case update
     var id: String {
         switch self {
         case .documentFonts: "doc"
@@ -35,6 +36,7 @@ enum ActiveSheet: Identifiable, Equatable {
         case .fontExplorerSets: "fex-sets"
         case .convert: "convert"
         case .similar: "similar"
+        case .update: "update"
         }
     }
 }

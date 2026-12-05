@@ -39,6 +39,8 @@ struct SpozfontApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Öffnet das Hauptfenster wieder (wird vom Fenster selbst gesetzt).
     @MainActor static var reopenMainWindow: (() -> Void)?
+    /// Beim Neustart nach einem Update nicht „Wirklich beenden?“ fragen.
+    nonisolated(unsafe) static var quitWithoutAsking = false
 
     /// Wie FontExplorer: Fenster schließen beendet Spozfont nicht – es läuft im Hintergrund weiter.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -52,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Wie FontExplorer soll Spozfont immer laufen – deshalb vor dem Beenden nachfragen.
     /// Beim Abmelden, Neustarten oder Ausschalten nicht fragen, sonst hält Spozfont den Mac auf.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if Self.quitWithoutAsking { return .terminateNow }
         if let reason = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: kAEQuitReason)?.typeCodeValue,
            [kAELogOut, kAEReallyLogOut, kAEShowRestartDialog, kAERestart, kAEShowShutdownDialog, kAEShutDown].contains(reason) {
             return .terminateNow
@@ -77,6 +80,9 @@ struct SpozfontCommands: Commands {
     let store: LibraryStore
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Nach Updates suchen …") { store.checkForUpdates() }
+        }
         CommandGroup(after: .newItem) {
             Button("Ordner zur Bibliothek hinzufügen …") { store.chooseFolders() }
                 .keyboardShortcut("o")
@@ -122,6 +128,7 @@ struct SpozfontCommands: Commands {
 
 struct SpozfontSettings: View {
     @Environment(LibraryStore.self) private var store
+    @AppStorage(Updater.enabledKey) private var checkUpdates = true
     var body: some View {
         @Bindable var store = store
         Form {
@@ -132,6 +139,15 @@ struct SpozfontSettings: View {
             }
             Section("Vorschau") {
                 Slider(value: $store.listPreviewSize, in: 12...72) { Text("Größe in der Liste") }
+            }
+            Section {
+                Toggle("Automatisch nach Updates suchen", isOn: $checkUpdates)
+                Button("Jetzt suchen …") { store.checkForUpdates() }
+            } header: {
+                Text("Updates")
+            } footer: {
+                Text("Einmal am Tag fragt Spozfont bei GitHub nach, ob es eine neue Version gibt. Dabei wird nichts über dich oder deine Schriften übertragen.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
