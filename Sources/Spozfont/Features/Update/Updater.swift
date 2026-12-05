@@ -232,6 +232,14 @@ final class Updater {
     /// laufende Spozfont-Kopie nach vorn (gleiche Bundle-ID) statt die neue zu starten. Feste Befehlszeile, Pfad und Prozessnummer
     /// gehen als Argumente ($1, $2) hinein, nie in den Befehlstext.
     private static func relaunch(_ app: URL) {
+        // Im Test (SPOZFONT_UPDATE_AUTOINSTALL) nicht neu starten: „open“ gibt die Test-Umgebung
+        // (z. B. CFFIXED_USER_HOME) nicht weiter, die neue App liefe sonst mit den echten Daten.
+        if testAutoInstall {
+            NSLog("Spozfont-Update: Test – ausgetauscht, kein Neustart")
+            AppDelegate.quitWithoutAsking = true
+            NSApp.terminate(nil)
+            return
+        }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
         p.arguments = ["-c", "while /bin/kill -0 \"$1\" 2>/dev/null; do /bin/sleep 0.2; done; /usr/bin/open -n \"$2\"",
