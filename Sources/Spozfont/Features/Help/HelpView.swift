@@ -181,7 +181,7 @@ enum FontHelpContent {
     static let topics: [FontHelpTopic] = [
         // MARK: Erste Schritte
         FontHelpTopic(id: "start", title: "Erste Schritte", icon: "hand.wave", blocks: [
-            .text("**Spozfont** ist deine Schriftverwaltung – der Ersatz für FontExplorer X Pro. Du siehst alle Schriften auf einen Blick, schaltest sie mit einem Klick ein und aus, ordnest sie in Sets und hältst deine Sammlung sauber."),
+            .text("**Spozfont** ist deine Schriftverwaltung. Du siehst alle Schriften auf einen Blick, schaltest sie mit einem Klick ein und aus, ordnest sie in Sets und hältst deine Sammlung sauber."),
             .heading("Deine Schriften hinzufügen"),
             .steps([
                 "Menü *Ablage → Ordner zur Bibliothek hinzufügen …* (**⌘O**) oder das **+** neben „Ordner“ in der Seitenleiste.",
@@ -192,7 +192,7 @@ enum FontHelpContent {
             .tip("Änderungen in deinen Ordnern bemerkt Spozfont von selbst. Falls doch mal etwas fehlt: *Ablage → Bibliothek neu einlesen* (**⌘R**)."),
             .heading("Spozfont läuft immer"),
             .bullets([
-                "Wie FontExplorer ist Spozfont dafür gedacht, **immer im Hintergrund zu laufen**. Damit es automatisch startet, wenn du dich am Mac anmeldest, steht es unter **Systemeinstellungen → Allgemein → Anmeldeobjekte** – dort kannst du das auch wieder ausschalten.",
+                "Spozfont ist dafür gedacht, **immer im Hintergrund zu laufen**. Damit es automatisch startet, wenn du dich am Mac anmeldest, steht es unter **Systemeinstellungen → Allgemein → Anmeldeobjekte** – dort kannst du das auch wieder ausschalten.",
                 "So bekommt es neue Schriften, Änderungen in deinen Ordnern und Aktivierungen durch andere Programme sofort mit.",
                 "Schließt du das Fenster, läuft Spozfont im Hintergrund weiter – ein Klick aufs Dock-Symbol holt es zurück. Beim Beenden (⌘Q) fragt Spozfont deshalb nach. Beim Abmelden, Neustarten oder Ausschalten fragt es nicht – dann hält es den Mac nicht auf.",
                 "**Aktivierte Schriften bleiben aktiv**, auch wenn Spozfont beendet ist oder der Mac neu startet.",
@@ -266,7 +266,7 @@ enum FontHelpContent {
                 "Aus einem Set entfernen: im Set Rechtsklick → *Aus diesem Set entfernen*.",
             ]),
             .heading("Set-Ordner"),
-            .text("Set-Ordner fassen mehrere Sets zusammen (wie die Gruppen in FontExplorer). Mit dem Pfeil klappst du sie auf und zu; sie können auch weitere Ordner enthalten."),
+            .text("Set-Ordner fassen mehrere Sets zusammen. Mit dem Pfeil klappst du sie auf und zu; sie können auch weitere Ordner enthalten."),
             .heading("Intelligente Sets"),
             .text("Ein intelligentes Set füllt sich von selbst nach Regeln: Name enthält …, Klassifikation, Format, Hersteller, nur aktive oder nur variable Schriften. Anlegen über das **+** neben „Sets“ → *Neues intelligentes Set …*. Neue passende Schriften erscheinen automatisch darin."),
             .heading("Rechtsklick-Menüs"),
@@ -408,6 +408,7 @@ enum FontHelpContent {
             .heading("Sets und Ordner übernehmen"),
             .text("*Ablage → Sets und Ordner aus FontExplorer übernehmen …* zeigt deine FontExplorer-Sets. Wähle die gewünschten Ordner aus und klick **Übernehmen**. Sie erscheinen in Spozfont unter „Sets“ – mit allen Unterordnern, wie gewohnt."),
             .tip("Füge zuerst deinen Schriftordner zur Bibliothek hinzu. Spozfont verknüpft die Sets mit den Schriften aus deiner Bibliothek."),
+            .text("FontExplorer X ist eine Marke von Monotype. Spozfont ist ein unabhängiges Projekt und steht in keiner Verbindung zu Monotype. Spozfont liest die FontExplorer-Daten nur und verändert sie nicht."),
         ]),
 
         // MARK: Werkzeuge

@@ -1,6 +1,6 @@
 # Spozfont
 
-Schriftverwaltung für macOS als Ersatz für FontExplorer X Pro. Native SwiftUI/AppKit-App, macOS 14+.
+Schriftverwaltung für macOS. Native SwiftUI/AppKit-App, macOS 14+.
 
 Spozfont zeigt alle Schriften auf einen Blick, schaltet sie mit einem Klick ein und aus, ordnet sie in Sets und hält die Sammlung sauber. Die Schriftdateien bleiben, wo sie sind: Spozfont kopiert und verschiebt nichts.
 
@@ -30,7 +30,7 @@ Es werden nur die Command Line Tools gebraucht, kein Xcode.
 | Dokumente prüfen | Liest die Schriften aus PDF, EPS/PS und IDML und gleicht sie mit der Bibliothek ab |
 | Umwandeln | Type 1 (Mac-Koffer, PFB/PFA) in OpenType-CFF, mit Kerning |
 | Aufräumen | Dubletten, Schrift-Prüfung, Schriftcaches leeren, Musterblätter erzeugen |
-| Import | Sets aus FontExplorer X übernehmen |
+| Import | Sets und aktive Schriften aus FontExplorer X übernehmen (liest nur, ändert nichts) |
 | Hilfe | ⌘? öffnet die eingebaute Hilfe |
 
 ## Daten
@@ -43,3 +43,7 @@ Es werden nur die Command Line Tools gebraucht, kein Xcode.
 Bis Dezember 2026 lag Spozfont als zweites Programm im Swift-Paket von Spozfinder (`finder_app/Sources/Spozfont`). Seitdem ist es ein eigenes Projekt.
 
 Für Agenten und Entwickler: siehe [AGENTS.md](AGENTS.md).
+
+## Marken
+
+FontExplorer X ist eine Marke von Monotype. Spozfont ist ein unabhängiges Projekt und steht in keiner Verbindung zu Monotype. Der Name wird nur genannt, um die Übernahme-Funktion zu beschreiben.

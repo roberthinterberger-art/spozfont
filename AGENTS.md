@@ -34,7 +34,7 @@ Sources/Spozfont/
     Documents/  Schriften aus PDF, EPS/PS, IDML lesen und abgleichen
     Convert/    Type 1 → OpenType (ruft FontForge mit Resources/convert_type1.py auf)
     Tools/      Dubletten, Prüfung, Cache leeren, Musterblätter, intelligente Sets
-    Import/     FontExplorer-X-Import
+    Import/     FontExplorer-X-Import (nur lesen). Den Namen nur für diese Funktion nennen, nie als Werbung wie „Ersatz für …“ (Markenrecht)
     Help/       Hilfe-Fenster, Über-Fenster
 Resources/      AppIcon, convert_type1.py, typeclasses.json (werden ins App-Bundle kopiert)
 scripts/        build_app.sh, bundle_fontforge.py, setup_signing.sh, make_icon.swift
