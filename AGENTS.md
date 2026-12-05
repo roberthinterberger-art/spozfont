@@ -12,7 +12,8 @@ Spozfont ist eine native macOS-Schriftverwaltung (SwiftUI + AppKit, Swift 5.9, m
 |---|---|
 | Schnell prüfen, ob es kompiliert | `swift build` |
 | App bauen (Release, signiert, Universal) | `./scripts/build_app.sh` → `build/Spozfont.app`; Zielordner `SPOZFONT_BUILD_DIR`, ohne FontForge `SPOZFONT_NO_FONTFORGE=1` |
-| Starten | `open build/Spozfont.app` |
+| Starten (nur wenn keine andere Spozfont läuft) | `open build/Spozfont.app` |
+| Testkopie mit leeren Daten | `CFFIXED_USER_HOME=/tmp/leer build/Spozfont.app/Contents/MacOS/Spozfont` |
 | Signatur-Zertifikat einmalig anlegen | `./scripts/setup_signing.sh` |
 | Icon neu erzeugen | `swift scripts/make_icon.swift icon/vorlage-spozfinder.png /tmp/icon.png SourceSerif4.ttf` (färbt um und setzt „Aa“ in Source Serif 4, OFL; Schrift von github.com/google/fonts/tree/main/ofl/sourceserif4 laden, keine Apple-Systemschrift), dann `swift ../finder_app/scripts/make_icon.swift /tmp/icon.png /tmp/AppIcon.iconset Resources/AppIcon.png` (macOS-Raster) und `iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns` |
 
@@ -44,7 +45,7 @@ icon/           Vorlage für das Icon
 
 ## Regeln, die man kennen muss
 
-- **`@ViewState` statt `@State`.** Die Command Line Tools enthalten kein SwiftUI-Makro-Plugin. `@ViewState` ist in `Core/FontModels.swift` definiert. Kein `@State`, kein `@Observable`-Makro, keine anderen Makros einführen, sonst bricht der Build ohne Xcode.
+- **Gebaut wird ohne Xcode, nur mit den Command Line Tools.** Für Ansichts-Zustand `@ViewState` schreiben (Alias in `Core/FontModels.swift`, Projektkonvention). `@Observable` und `@Bindable` funktionieren und werden genutzt (`LibraryStore`, `Updater`, `ValidationView`, `FontSimilarity`). Keine `#Preview`-Blöcke und keine weiteren SwiftUI-Makros einführen. Nach jeder Änderung `swift build` laufen lassen.
 - **Oberfläche ist Deutsch.** Alle sichtbaren Texte, Hilfe und Fehlermeldungen auf Deutsch, in einfacher Sprache. Neue Funktionen auch in `Features/Help/HelpView.swift` beschreiben.
 - **Dateien des Nutzers nie verschieben oder ändern.** Spozfont verwaltet Schriften nur über Verweise. Löschen nur nach Rückfrage und in den Papierkorb.
 - **Bibliothek ist Nutzerdaten.** `~/Library/Application Support/Spozfont/library.json` nicht in einem inkompatiblen Format überschreiben. Beim Ändern des Formats Lesen alter Dateien erhalten. `LibraryStore` legt bei unlesbaren Dateien eine Sicherung an; das so lassen.
@@ -55,6 +56,40 @@ icon/           Vorlage für das Icon
 - **Updates (`Features/Update/`):** wie bei Spozfinder. Fragt `api.github.com/repos/roberthinterberger-art/spozfont/releases/latest` (abschaltbar), tauscht sich nur aus, wenn die geladene App die Designated Requirement der laufenden erfüllt. Diese Prüfung nie entfernen oder lockern. Selbst gebaute Apps (Package.swift zwei Ebenen über der App) tauschen sich nicht aus. Testhilfe `SPOZFONT_UPDATE_AUTOINSTALL=1`.
 - **Testen ohne echte Daten:** `CFFIXED_USER_HOME=/tmp/leer build/Spozfont.app/Contents/MacOS/Spozfont` – sonst arbeitet eine zweite Kopie mit der echten Bibliothek des Nutzers.
 - **Signatur:** Das Zertifikat heißt „Spozfinder Signatur“ und wird mit Spozfinder geteilt. Nicht umbenennen, sonst verlieren beide Apps ihre macOS-Erlaubnisse.
+
+## Daten
+
+| Was | Wo |
+|---|---|
+| Bibliothek: Ordner, Sets, Set-Ordner, intelligente Sets, Favoriten, aktive Pfade, Klassen | `~/Library/Application Support/Spozfont/library.json` (+ `library.bak.json`) |
+| Index der eingelesenen Schriften | `~/Library/Application Support/Spozfont/index-v3.json` |
+| Einstellungen | `UserDefaults` der Bundle-ID `local.spozfont.app` |
+| Aktivierte Schriften | bei macOS registriert (CoreText, Bereich `.user`), unabhängig von der App |
+
+**Keine Steuer-Schnittstelle:** Spozfont hat keine Kommandozeile, kein URL-Schema und kein AppleScript. Agenten bedienen es nicht von außen. `library.json` nie direkt bearbeiten, solange Spozfont läuft – die App überschreibt die Datei beim nächsten Speichern.
+
+## Testhilfen (Umgebungsvariablen)
+
+| Variable | Wirkung |
+|---|---|
+| `SPOZFONT_TEST_SELECT="Familie"` | wählt nach dem Einlesen eine Familie aus |
+| `SPOZFONT_TEST_SOURCE=legacy` | springt zu „Veraltete Formate“ |
+| `SPOZFONT_TEST_SHEET=duplicates\|fexsets\|convert\|convertlegacy\|similar` | öffnet das Fenster |
+| `SPOZFONT_TEST_CONVERT_START=1` | startet das Umwandeln sofort |
+| `SPOZFONT_TEST_IMAGE=/pfad.png` | Ähnlichkeitssuche mit einem Bild |
+| `SPOZFONT_TYPECLASSES=/pfad.json` | andere Klassenliste für den Klassifizierer |
+| `SPOZFONT_UPDATE_AUTOINSTALL=1` | sucht sofort nach Updates und installiert ohne Rückfrage (Signaturprüfung gilt), kein Neustart |
+
+Immer mit `CFFIXED_USER_HOME=<leerer Ordner>` kombinieren, wenn die echte Bibliothek nicht berührt werden darf. Eine Testkopie mit `kill` beenden – ⌘Q fragt „Wirklich beenden?“.
+
+## Stolperfallen
+
+- **FontForge** braucht `LANG`/`LC_ALL=en_US.UTF-8` (GUI-Apps haben keins), sonst scheitern Pfade mit Umlauten; das eingebaute zusätzlich `PYTHONHOME`. Es stürzt bei Multiple-Master- und kaputten Schriften ab (Exit 139): Der Konverter startet dann neu und macht mit dem Rest weiter.
+- **`library.json`:** `Codable` verwirft sonst die ganze Datei bei einem fehlenden Feld oder unbekannten Enum-Wert. Deshalb haben alle gespeicherten Typen tolerante `init(from:)`. Neue Felder immer optional bzw. mit `decodeIfPresent`.
+- **Formate:** CoreText meldet manche OTF als PostScript – das Format kommt aus der Datei-Magic (`FontScanner.fileMagic`). Alte Mac-Schriften stecken im Resource Fork (Koffer `FFIL`, Druckerdatei `LWFN`, über `hfsTypeCode`). Kerning alter Type 1 steckt in der FOND-Ressource des Koffers.
+- **Layout:** In Spalten einer `NavigationSplitView` kein `.fixedSize(horizontal: false, vertical: true)` außerhalb von ScrollView/Form, sonst werden die Spalten riesig.
+- **Vision:** `VNRecognizeTextRequest` nur mit `.fast` und Zeitgrenze; `.accurate` hängt.
+- **Klassifikation:** OS/2-Klassen in Schriftdateien sind oft falsch – nicht daraus lernen.
 
 ## Nicht einchecken
 
