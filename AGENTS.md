@@ -14,7 +14,7 @@ Spozfont ist eine native macOS-Schriftverwaltung (SwiftUI + AppKit, Swift 5.9, m
 | App bauen (Release, signiert) | `./scripts/build_app.sh` → `build/Spozfont.app` |
 | Starten | `open build/Spozfont.app` |
 | Signatur-Zertifikat einmalig anlegen | `./scripts/setup_signing.sh` |
-| Icon neu erzeugen | `swift scripts/make_icon.swift icon/vorlage-spozfinder.png /tmp/icon.png` (färbt um und setzt „Aa“ darauf; danach mit `iconutil` in `Resources/AppIcon.icns` umwandeln) |
+| Icon neu erzeugen | `swift scripts/make_icon.swift icon/vorlage-spozfinder.png /tmp/icon.png SourceSerif4.ttf` (färbt um und setzt „Aa“ in Source Serif 4, OFL; Schrift von github.com/google/fonts/tree/main/ofl/sourceserif4 laden, keine Apple-Systemschrift), dann `swift ../finder_app/scripts/make_icon.swift /tmp/icon.png /tmp/AppIcon.iconset Resources/AppIcon.png` (macOS-Raster) und `iconutil -c icns /tmp/AppIcon.iconset -o Resources/AppIcon.icns` |
 
 Es gibt keine Tests. Prüfen heißt: `swift build` ohne Fehler, dann die App bauen und die geänderte Funktion von Hand ausprobieren.
 
