@@ -1,0 +1,12 @@
+typeclasses.json – Zuordnung Schriftname → Schriftklasse
+
+Zusammengestellt aus Angaben der Wikipedia und den Metadaten von Google Fonts
+(https://github.com/google/fonts) und ins Deutsche übertragen. Die Datei enthält
+nur Namen und Klassen, keine Schriften.
+
+Vorsorglich steht diese Datei – anders als der übrige Code (MIT) – unter der
+Creative-Commons-Lizenz „Namensnennung – Weitergabe unter gleichen Bedingungen 4.0“
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/deed.de
+
+Quellen: Wikipedia-Autorinnen und -Autoren (https://de.wikipedia.org, https://en.wikipedia.org),
+Google Fonts (https://fonts.google.com).

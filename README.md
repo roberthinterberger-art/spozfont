@@ -49,11 +49,15 @@ Für Agenten und Entwickler: siehe [AGENTS.md](AGENTS.md).
 MIT, siehe [LICENSE](LICENSE). Du darfst Spozfont frei benutzen, ändern und weitergeben. Es ist ein kostenloses Hobbyprojekt ohne Gewähr.
 
 **Fremde Teile:**
-- `Resources/typeclasses.json` ist eine Liste, die Schriftnamen einer Schriftklasse zuordnet. Sie wurde aus Angaben der Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) und den Metadaten von [Google Fonts](https://github.com/google/fonts) zusammengestellt und ins Deutsche übertragen. Die Liste enthält nur Namen und Klassen, keine Schriften.
+- `Resources/typeclasses.json` ist eine Liste, die Schriftnamen einer Schriftklasse zuordnet. Sie wurde aus Angaben der Wikipedia und den Metadaten von [Google Fonts](https://github.com/google/fonts) zusammengestellt und ins Deutsche übertragen. Die Liste enthält nur Namen und Klassen, keine Schriften. Diese eine Datei steht vorsorglich unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), siehe `Resources/LICENSE-typeclasses.txt`.
 - [FontForge](https://fontforge.org) (GPLv3 oder neuer) ist nicht Teil dieses Repos. `scripts/build_app.sh` packt ein vorhandenes FontForge beim Bauen in die App. Wer eine so gebaute App weitergibt, muss die Lizenzen von FontForge und seinen Bibliotheken beilegen.
-- Das App-Icon (Vogel) wurde mit ChatGPT erzeugt.
+- Das App-Icon (Vogel) wurde mit ChatGPT erzeugt. Das „Aa“ ist in [Source Serif 4](https://github.com/adobe-fonts/source-serif) gesetzt (SIL Open Font License); die Schrift selbst ist nicht im Repo.
 
 **Schriftlizenzen:** Spozfont enthält keine Schriften. Ob du eine Schrift umwandeln oder weitergeben darfst, regelt ihre Lizenz.
+
+## Datenschutz
+
+Spozfont baut keine Netzwerkverbindungen auf und sammelt keine Daten: keine Statistik, keine Konten, keine Werbung. Alles bleibt auf deinem Mac (siehe „Daten“ oben).
 
 ## Marken
 
