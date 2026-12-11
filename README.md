@@ -74,7 +74,7 @@ Für Agenten und Entwickler: siehe [AGENTS.md](AGENTS.md).
 
 ## Lizenz und Haftung
 
-MIT, siehe [LICENSE](LICENSE). Du darfst Spozfont frei benutzen, ändern und weitergeben. Es ist ein kostenloses Hobbyprojekt ohne Gewähr.
+Spozfont ist kostenlos und bleibt es. Jeder darf es nutzen, auch beruflich und in Firmen, und für sich anpassen. Nicht erlaubt ist, Spozfont oder eine umgebaute Fassung als eigenes, konkurrierendes Produkt anzubieten, zu verkaufen oder unter anderem Namen zu verbreiten. Rechtlich gilt die [PolyForm Shield License 1.0.0](LICENSE); früher veröffentlichte Versionen bleiben unter MIT. Name und App-Symbol sind gesondert geschützt. Es ist ein kostenloses Hobbyprojekt ohne Gewähr.
 
 **Fremde Teile:**
 - `Resources/typeclasses.json` ist eine Liste, die Schriftnamen einer Schriftklasse zuordnet. Sie wurde aus Angaben der Wikipedia und den Metadaten von [Google Fonts](https://github.com/google/fonts) zusammengestellt und ins Deutsche übertragen. Die Liste enthält nur Namen und Klassen, keine Schriften. Diese eine Datei steht vorsorglich unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), siehe `Resources/LICENSE-typeclasses.txt`.

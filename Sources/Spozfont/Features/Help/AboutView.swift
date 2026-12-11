@@ -93,7 +93,7 @@ struct FontAboutView: View {
             .controlSize(.small)
             .padding(.top, 16)
 
-            Text("© \(Self.year) \(Self.author). Freie Software unter der MIT-Lizenz.")
+            Text("© \(Self.year) \(Self.author). Kostenlos nutzbar, auch beruflich; nicht weiterverkaufen (PolyForm Shield 1.0.0).")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.top, 12)
